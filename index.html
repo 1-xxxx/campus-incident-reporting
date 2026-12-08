@@ -1,47 +1,675 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus incident reporting • Classroom prototype</title><meta name="description" content="A student-designed guide and practice walkthrough for finding campus incident reporting steps.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112b43">
+<meta name="description" content="Find the right campus incident reporting steps and practice with a fictional scenario.">
+<title>Campus Reporting | UIUC student prototype</title>
 <style>
-:root{--ink:#152d45;--muted:#4e6071;--blue:#174c77;--orange:#c84919;--pale:#eef4f8;--border:#c9d5df;--green:#28654f}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f9fb}a{color:var(--blue);text-underline-offset:.2em}button,input,select,textarea{font:inherit}button,a,input,textarea,select{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e48530;outline-offset:4px}.skip{position:absolute;top:-100px;background:white;padding:12px;z-index:4}.skip:focus{top:0}.demo{padding:10px 5%;font-size:.82rem;letter-spacing:.035em;font-weight:750;color:#fff;background:var(--ink)}.demo span{font-weight:450;margin-left:20px;letter-spacing:0}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 5%;background:white;border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:750;font-size:1.1rem}.brand small{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}.mark{display:grid;place-items:center;background:var(--ink);color:white;width:44px;height:44px;border-radius:10px;border-bottom:5px solid var(--orange)}nav{display:flex;gap:28px;font-size:.92rem}nav a{text-decoration:none}main{max-width:1120px;margin:0 auto;padding:48px 26px 60px;min-height:60vh}h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-.035em;margin:10px 0 24px;max-width:820px}h2{font-size:1.5rem;line-height:1.25;margin:0 0 16px}h3{font-size:1.15rem;margin:0 0 9px}p{margin:0 0 16px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:750;font-size:.8rem;color:var(--orange)}.lead{font-size:1.15rem;max-width:720px;color:var(--muted)}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:52px;align-items:center;margin:0 0 42px}.hero aside{padding:30px;border-left:4px solid var(--orange);background:var(--pale)}.safety{background:#fff3eb;border:1px solid #e5b597;padding:20px 24px;border-radius:10px;margin-bottom:30px}.safety strong{color:#89320f}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.button,button{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:7px;border:1px solid var(--blue);background:var(--blue);color:white;font-weight:650;text-decoration:none;cursor:pointer;min-height:48px}.button.secondary,button.secondary{background:white;color:var(--blue)}.button.quiet,button.quiet{border-color:var(--border);background:transparent;color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;border:1px solid var(--border);border-radius:12px;padding:24px}.card p{color:var(--muted)}.card .tag{display:block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);margin-bottom:12px}.small{font-size:.9rem;color:var(--muted)}footer{max-width:1120px;margin:auto;padding:28px 26px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--border)}footer p{margin-bottom:8px}.flow{max-width:760px;margin:auto}.flow h1{font-size:2.35rem}.progress{display:flex;justify-content:space-between;gap:10px;margin-bottom:28px;font-size:.9rem;color:var(--muted)}.track{height:5px;background:#dce5ed;margin-bottom:26px;border-radius:5px}.track div{height:100%;background:var(--orange);border-radius:5px}.choice{display:flex;text-align:left;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;background:white;color:var(--ink);border:1px solid var(--border);padding:18px 20px;margin-bottom:12px;border-radius:8px}.choice:hover{border-color:var(--blue);background:var(--pale)}.choice small{font-weight:400;color:var(--muted);margin-top:3px}label{display:block;font-weight:650;margin:20px 0 7px}input,select,textarea{display:block;width:100%;padding:12px;border:1px solid #8ea3b5;border-radius:6px;background:white;color:var(--ink)}textarea{min-height:105px;resize:vertical}.fieldgroup{display:grid;grid-template-columns:1fr 1fr;gap:16px}.checkbox{display:flex;gap:12px;align-items:flex-start;font-weight:400}.checkbox input{width:21px;min-width:21px;margin-top:5px}.route{border-left:4px solid var(--green);margin:20px 0;padding:20px 22px;background:white;box-shadow:0 1px 0 var(--border)}.route h2{font-size:1.2rem}.route a{font-weight:650}.notice{border:1px solid var(--border);background:var(--pale);padding:18px 22px;border-radius:8px;margin:24px 0}.status{color:var(--green);font-weight:700}.status:before{content:'✓';margin-right:10px}.error{color:#a22525;font-weight:650}ol,ul{padding-left:23px}li{padding-left:4px;margin-bottom:10px}.guide{max-width:850px;margin:auto}.guide h1{font-size:2.7rem}.guide section{margin-top:28px}.guide h2{font-size:1.3rem}.guide .route p{margin-bottom:8px}.ref{display:block;margin-bottom:10px;overflow-wrap:anywhere}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metrics span{padding:9px 14px;background:var(--pale);border-radius:7px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:740px){header{align-items:flex-start;flex-direction:column;padding:20px}.demo span{display:block;margin:5px 0 0}nav{gap:20px;flex-wrap:wrap}main{padding:30px 20px 45px}.hero{grid-template-columns:1fr;gap:22px}.hero aside{padding:22px}.grid{grid-template-columns:1fr}.fieldgroup{grid-template-columns:1fr}.flow h1,.guide h1{font-size:2rem}.progress{font-size:.82rem}.button,button{width:100%}}@media print{header,footer,.demo,.noprint{display:none}body{background:white;font-size:11pt}main{padding:0;max-width:none}.guide h1{font-size:24pt}.route,.safety,.notice{break-inside:avoid;box-shadow:none}.guide section{margin-top:14px}a{color:black}.guide p,.guide li{margin-bottom:6px}}
-</style>
-</head><body>
-<a href="#main" class="skip">Skip to content</a>
-<div class="demo">CLASSROOM PROTOTYPE <span>Use fictional incidents only. Nothing entered here is sent to the university.</span></div>
-<header><a class="brand" href="#home" aria-label="Campus reporting home"><span class="mark">C</span><span>Campus reporting<small>Find your next step</small></span></a><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#guide">Reporting guide</a><a href="#testing">Try a scenario</a></nav></header>
-<main id="main" tabindex="-1"></main>
-<footer><p>A BTW 261 student project by Guoqin Ma, Jingxi Liu, and Ellen Zhang. Not an official university reporting service.</p><p>Guidance checked November 19, 2026. Official instructions govern. No coverage, financial, or disciplinary outcome is promised.</p></footer>
-<script>
-(function(root){
-const urls={property:'https://www.busfin.uillinois.edu/bfpp/section-6-insurance/report-claim-for-property-damage',injury:'https://www.busfin.uillinois.edu/bfpp/section-6-insurance/report-claim-for-personal-injury',employee:'https://www.treasury.uillinois.edu/risk_management/workers_compensation/reporting_procedures_responsibilities',contact:'https://www.treasury.uillinois.edu/risk_management/whotoask_risk'};
-function routes(a){let r=[];const inj=a.type==='injury'||a.type==='both',prop=a.type==='property'||a.type==='both';
-if(inj){if(a.work==='yes')r.push({title:'Employee work-related injury',text:'Notify your supervisor immediately. Complete and sign the First Report of Injury/Illness within 24 hours and email it to WorkComp@uillinois.edu. Seek medical attention as needed. Review all current employee responsibilities.',url:urls.employee,label:'Employee reporting instructions'});else if(a.work==='no')r.push({title:'Public or non-work-related injury guidance',text:'Review Section 6.3.2 with Claims Management to confirm the applicable route. The public injury process is distinct from employee workers’ compensation. Being a student or employee alone does not establish which process applies.',url:urls.injury,label:'Personal injury instructions'});else r.push({title:'Confirm the injury route',text:'Work-related status is unclear. Contact Claims Management for guidance. If the incident may be work-related, notify your supervisor promptly while confirming the required steps.',url:urls.contact,label:'Official contact directory'});}
-if(prop){if(a.vehicle==='yes')r.push({title:'Vehicle damage needs specific guidance',text:'Review the Auto Insurance and Property Claims contacts in the official directory. Ask your supervisor or unit contact about required vehicle reporting steps. This prototype does not determine coverage or assign responsibility.',url:urls.contact,label:'Auto and property contacts'});else if(a.owner==='university'&&a.cause==='natural')r.push({title:'University property damaged by a natural peril',text:'Section 6.3.1 directs this type of damage to Risk Management. Review the instructions and confirm your unit’s required steps.',url:urls.property,label:'Property damage instructions'});else if(a.owner==='university'&&a.cause==='other')r.push({title:'University property damaged by another party',text:'Section 6.3.1 directs damage caused by another person acting negligently to Claims Management for assistance. Describe the facts; do not decide liability in this practice tool.',url:urls.property,label:'Property damage instructions'});else if(a.owner==='other')r.push({title:'Damage to someone else’s property',text:'If university faculty, staff, or students caused the damage, Section 6.3.1 directs the property owner to submit a property damage report to Claims Management. Confirm the UIUC form with that office. Do not promise payment on behalf of the university.',url:urls.property,label:'Property damage instructions'});else r.push({title:'Confirm the property route',text:'The appropriate office depends on the property, ownership, and cause. Review Section 6.3.1 and ask the official contact directory’s relevant office which reporting steps apply.',url:urls.property,label:'Property damage instructions'});}
-if(!inj&&!prop)r.push({title:'Ask for routing help',text:'You do not need to guess an incident category. Use the official directory to ask which office and reporting steps apply. If someone is injured, seek appropriate assistance first.',url:urls.contact,label:'Official contact directory'});return r;}
-root.CampusRoutes={urls,routes};if(typeof module!=='undefined')module.exports={urls,routes};
-})(typeof window!=='undefined'?window:globalThis);
-</script>
-<script>
-const {routes,urls}=CampusRoutes;const main=document.querySelector('main');let a={},step='safety',began=0,elapsed=null,details={};
-const ext=(url,text)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only"> (opens a new tab)</span></a>`;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(html){main.innerHTML=html;main.focus();window.scrollTo(0,0)}
-function safety(){return '<div class="safety"><strong>Immediate danger or urgent medical need?</strong><br>In a real emergency, call 911 and seek appropriate assistance before completing paperwork. Do not use this prototype to request help.</div>'}
-function home(){show(`<div class="hero"><div><p class="eyebrow">Student designed • UIUC project</p><h1>An incident happened.<br>Find your next step.</h1><p class="lead">A clear route to the official instructions, with space to understand what happens next.</p><div class="actions"><a class="button" href="#practice">Start a practice check-in</a><a class="button secondary" href="#guide">Read the reporting guide</a></div><p class="small" style="margin-top:16px">No account needed for this classroom walkthrough.</p></div><aside><h2>Know what reporting means.</h2><p>This guide helps you find instructions. It does not decide fault, coverage, costs, or disciplinary outcomes.</p><p class="small">Have a question before reporting? Use the ${ext(urls.contact,'official contact directory')}.</p></aside></div>${safety()}<div class="grid"><article class="card"><span class="tag">Find</span><h2>A visible starting point</h2><p>Open the guide from any browser or share the site link with someone who needs it.</p></article><article class="card"><span class="tag">Understand</span><h2>The route that fits</h2><p>Separate injury and property questions. Ask for help whenever a detail is uncertain.</p></article><article class="card"><span class="tag">Continue</span><h2>An explicit next action</h2><p>See which official instructions to follow. A practice check-in is never a completed claim.</p></article></div>`)}
-function guide(){show(`<article class="guide"><p class="eyebrow">One page reporting guide</p><h1>Campus incident?<br>Start here.</h1><p>Classroom prototype for UIUC. For a real incident, follow official university instructions. This guide is not a reporting form.</p>${safety()}<section><h2>Injury or illness</h2><p><strong>University employee hurt while working:</strong> notify your supervisor immediately; complete and sign the First Report of Injury/Illness within 24 hours and email it to WorkComp@uillinois.edu. Seek medical care as needed. ${ext(urls.employee,'Read all employee responsibilities')}.</p><p><strong>Public injury or uncertain status:</strong> review ${ext(urls.injury,'Section 6.3.2')} and confirm the route with Claims Management. The public form gathers information; it does not admit university fault. A student worker’s status alone does not establish eligibility.</p></section><section><h2>Property or vehicle damage</h2><p>The route depends on ownership and cause. ${ext(urls.property,'Section 6.3.1')} distinguishes natural perils affecting university property, damage caused by another party, and damage to someone else’s property. <strong>For vehicles or uncertainty, use the ${ext(urls.contact,'Auto Insurance / Property Claims directory')} and ask your unit contact.</strong> Confirm the UIUC form; the systemwide page includes a UIC-specific form link.</p></section><section><h2>Prepare facts and follow through</h2><p>Note the time, location, and what happened; gather only appropriate supporting information. Follow required notifications and official forms. Do not promise university payment or settlement. This guide does not determine financial or disciplinary outcomes.</p></section><section><h2>Need help?</h2><p>Claims Management, UIUC/UIS: <strong>217-333-1080</strong> · WorkComp@uillinois.edu. Risk Management: <strong>217-333-3113</strong> · UnivRiskMgmt@uillinois.edu. Use the ${ext(urls.contact,'current directory')} for incident-specific contacts.</p></section><div class="notice"><strong>A check-in is only a first step.</strong> Neither this guide nor the practice walkthrough submits an official report or notifies an office.</div><div class="actions noprint"><button type="button" data-action="print-guide">Print or save guide as PDF</button><a class="button secondary" href="#practice">Try the practice walkthrough</a></div><p class="small">Guidance checked November 19, 2026. Official instructions govern.</p></article>`)}
-const scenarios=[['Vehicle scrape','While working, you scrape a university vehicle. No one is injured. Find the vehicle reporting contact.'],['Work-related injury','A student employee slips during a work shift and has a minor wrist injury. There is no immediate emergency. Find the notification and form steps.'],['Visitor injury','A visitor trips on campus. Immediate assistance has already been addressed. Find the public injury instructions.'],['Mixed incident','University equipment is damaged in a water leak and an employee is hurt while working. After urgent needs are addressed, find both routes.']];
-function testing(){show(`<p class="eyebrow">Fictional usability scenarios</p><h1>Try the path.<br>Tell us what is unclear.</h1><p class="lead">Compare the guide alone with the guide plus walkthrough. Use fictional information only. These scenarios are prompts, not test results.</p><div class="grid">${scenarios.map(([h,t])=>`<article class="card"><h2>${h}</h2><p>${t}</p><a href="#practice">Start a practice check-in</a></article>`).join('')}</div><div class="notice"><h2>Questions after each task</h2><ol><li>Which office or official instruction would you use?</li><li>What action remains, and how soon is it required?</li><li>Has this prototype actually filed a claim?</li><li>How comfortable were you, from 1 to 5? What caused hesitation?</li></ol><p>Facilitator: alternate the order of the two conditions across participants. Record errors and completion times separately from comfort. Timing shown by this prototype is an unvalidated practice timer, not a measured study result.</p></div><div class="metrics"><span>Routing target ≥80%</span><span>Initial check-in target ≤60 sec median</span><span>Next-action target ≥80%</span></div>`)}
-function frame(title,subtitle,body,n){return `<div class="flow"><div class="progress"><span>Practice check-in</span><span>${n} of 5</span></div><div class="track"><div style="width:${n*20}%"></div></div><h1>${title}</h1><p class="lead">${subtitle}</p>${body}<div class="actions"><button class="quiet" data-action="back">Back</button><button class="quiet" data-action="reset">Start over</button><a class="button quiet" href="#guide">Open guide</a></div></div>`}
-function choice(v,t,sub=''){return `<button class="choice" data-choice="${v}">${t}${sub?`<small>${sub}</small>`:''}</button>`}
-function flow(){
-if(step==='safety')show(frame('First, check safety.','Is there immediate danger or an urgent medical need?',choice('no','No — continue with the fictional scenario')+choice('yes','Yes or unsure — show emergency guidance'),1));
-if(step==='emergency')show(frame('Urgent help comes first.','For a real emergency, call 911. Do not delay assistance to use this tool.',`<div class="safety">This prototype cannot dispatch help, assess injuries, or monitor messages.</div><p>For classroom testing, continue only after the scenario says urgent needs have been addressed.</p><button data-action="safe">Urgent needs addressed in the scenario</button>`,1));
-if(step==='type')show(frame('What happened?','Select the closest description. Uncertainty is okay.',choice('injury','Injury or illness')+choice('property','Property or vehicle damage')+choice('both','Both injury and property damage')+choice('unsure','I’m not sure'),2));
-if(step==='context')show(frame('A little context.','These answers help identify instructions, not determine responsibility.',`<form id="context">${a.type==='injury'||a.type==='both'?`<label for="work">Was the injured person a university employee performing work duties?</label><select id="work" name="work" required><option value="">Choose an answer</option><option value="yes">Yes, including a student employee working</option><option value="no">No / not a work-duty incident</option><option value="unsure">Unsure</option></select>`:''}${a.type==='property'||a.type==='both'?`<label for="vehicle">Did the damage involve a vehicle?</label><select id="vehicle" name="vehicle" required><option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option></select><label for="owner">Whose property was damaged?</label><select id="owner" name="owner" required><option value="">Choose an answer</option><option value="university">University property</option><option value="other">Someone else’s property</option><option value="unsure">Unsure</option></select><label for="cause">Which best describes the cause?</label><select id="cause" name="cause" required><option value="">Choose an answer</option><option value="natural">Natural peril, such as fire, wind, or flood</option><option value="other">Another party may have caused damage</option><option value="unknown">Other / uncertain</option></select>`:''}<div class="actions"><button type="submit">See suggested next steps</button></div></form>`,3));
-if(step==='details')show(frame('Practice the initial check-in.','Use fictional details only. You can view the official next steps without entering any details.',`${routeCards()}<form id="details"><div class="fieldgroup"><div><label for="when">When did it happen?</label><input id="when" name="when" maxlength="80" placeholder="e.g., today at 10 am" required></div><div><label for="where">Where did it happen?</label><input id="where" name="where" maxlength="120" placeholder="e.g., fictional campus lot" required></div></div><label for="what">Briefly, what happened?</label><textarea id="what" name="what" maxlength="400" placeholder="Use a fictional description. Do not enter names or medical details." required></textarea><label class="checkbox"><input name="photo" type="checkbox">Include a simulated sample photo attachment (optional; no file is uploaded).</label><div class="actions"><button type="button" class="secondary" data-action="sample">Fill fictional sample</button><button type="submit">Complete practice check-in</button></div></form><p class="small" style="margin-top:18px">Details stay only in this page’s memory. No account, upload, saved record, or notification is created. Refreshing or starting over clears the practice information.</p>`,4));
-if(step==='done')show(frame('Practice check-in complete.','Your next step is still the official reporting process.',`<p class="status">Practice step completed on this page</p><div class="notice"><strong>No official report has been submitted.</strong> No supervisor, dispatcher, or university office has been notified. This prototype does not issue a claim number or confirm receipt.</div><p class="small">Practice elapsed time: ${elapsed} seconds. This includes guidance reading and is not the official form completion time.</p><h2>Your next actions</h2>${routeCards()}<p>Follow the linked instructions, required notifications, and official forms. For incidents involving both injury and damage, follow both applicable routes. If unsure, contact the relevant office.</p><p><strong>Questions about costs or consequences?</strong> Ask the responsible office. This practice step makes no promise about coverage, payment, discipline, or immunity.</p><button class="secondary" data-action="download">Download fictional practice summary</button>`,5));
+:root {
+  color-scheme: light;
+  --ink: #112b43;
+  --muted: #475c6d;
+  --paper: #f7f7f2;
+  --line: #cedadf;
+  --blue: #194e70;
+  --orange: #ffb371;
+  --rust: #8c3815;
+  --mint: #d8eae2;
+  --green: #245a46;
+  --radius: 18px;
 }
-function routeCards(){return routes(a).map(r=>`<section class="route"><h2>${r.title}</h2><p>${r.text}</p>${ext(r.url,r.label)}</section>`).join('')+`<p class="small">Need clarification? ${ext(urls.contact,'Ask the relevant university office')}. Suggested routes require institutional validation before live adoption.</p>`}
-function restart(){a={};details={};step='safety';began=performance.now();elapsed=null;flow()}
-main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.choice){const v=b.dataset.choice;if(step==='safety')step=v==='no'?'type':'emergency';else if(step==='type'){a.type=v;step=v==='unsure'?'details':'context'}flow();}const action=b.dataset.action;if(action==='print-guide'){window.print();return;}if(action==='reset')restart();if(action==='safe'){step='type';flow()}if(action==='back'){step=({emergency:'safety',type:'safety',context:'type',details:a.type==='unsure'?'type':'context',done:'details'})[step]||'safety';flow()}if(action==='sample'){document.querySelector('#when').value='Today at 10 am (fictional)';document.querySelector('#where').value='Sample campus location';document.querySelector('#what').value='Fictional classroom scenario: a minor incident occurred. No identifying information is included.'}if(action==='download'){const t='FICTIONAL PRACTICE SUMMARY — NOT AN OFFICIAL REPORT\nNothing was sent to the university.\n\n'+Object.entries(details).map(([k,v])=>k+': '+v).join('\n')+'\n\nNext steps:\n'+routes(a).map(r=>r.title+'\n'+r.text+'\n'+r.url).join('\n\n');const u=URL.createObjectURL(new Blob([t],{type:'text/plain'}));const l=document.createElement('a');l.href=u;l.download='fictional-practice-summary.txt';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}});
-main.addEventListener('submit',e=>{e.preventDefault();const form=e.target;if(form.id==='context'){a={...a,...Object.fromEntries(new FormData(form))};step='details';flow()}else if(form.id==='details'){details=Object.fromEntries(new FormData(form));elapsed=Math.round((performance.now()-began)/1000);step='done';flow()}});
-function route(){const page=location.hash||'#home';if(page==='#main'){main.focus();return;}if(page==='#guide')guide();else if(page==='#testing')testing();else if(page==='#practice')restart();else home()}window.addEventListener('hashchange',route);route();
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { touch-action: manipulation; }
+a { color: var(--blue); text-underline-offset: .22em; }
+a:focus-visible, button:focus-visible, :is(input, select, textarea):focus-visible {
+  outline: 3px solid #b64f1c;
+  outline-offset: 4px;
+}
+h1, h2, h3, p { margin: 0 0 .7em; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.55rem); letter-spacing: -.06em; }
+h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); letter-spacing: -.025em; }
+h3 { font-size: 1.12rem; letter-spacing: -.015em; }
+p:last-child { margin-bottom: 0; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -100px; z-index: 3; background: white; padding: 12px; }
+.skip:focus { top: 12px; }
+.demo { background: var(--ink); color: #f4f7f9; font-size: .84rem; padding: .58rem 0; }
+.demo strong { color: #ffd1aa; margin-right: .6em; }
+header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 26px; min-height: 76px; padding-block: 8px; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 790; color: var(--ink); text-decoration: none; }
+.mark {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 9px; background: var(--ink); color: var(--orange); font-size: 1.12rem;
+}
+nav { display: flex; gap: clamp(5px, 2vw, 24px); flex-wrap: wrap; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 7px; color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 660; }
+nav a:hover, nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: #bd592b; text-decoration-thickness: 2px; text-underline-offset: .45em; }
+main { min-height: 60vh; padding-block: clamp(24px, 4vw, 50px) 60px; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 28px; color: var(--muted); font-size: .85rem; }
+footer p { margin-bottom: .35em; }
+.lead { font-size: clamp(1.03rem, 2vw, 1.19rem); color: var(--muted); max-width: 37rem; }
+.small { font-size: .88rem; color: var(--muted); }
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.25rem; align-items: center; }
+.button, button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65em;
+  padding: .68rem 1rem; min-height: 46px; border-radius: 9px;
+  border: 1px solid var(--ink); background: var(--ink); color: white;
+  font-weight: 690; text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.button:hover, button:hover { background: #254c67; box-shadow: 0 4px 12px #112b4319; transform: translateY(-2px); }
+.button:active, button:active { transform: translateY(0); }
+.secondary, .quiet { background: white; border-color: #a7bbc5; color: var(--ink); }
+.secondary:hover, .quiet:hover { background: #eaf3f4; border-color: var(--blue); }
+.quiet { background: transparent; }
+.quick-alert {
+  display: flex; gap: .85rem; align-items: center; padding: .85rem 1.05rem; margin-bottom: 1rem;
+  background: #fff0e1; border: 1px solid #ecc9ab; border-radius: 12px; color: #5c311d;
+}
+.quick-alert strong { color: #703213; }
+.alert-icon { display: grid; place-items: center; flex: 0 0 1.55rem; height: 1.55rem; border-radius: 50%; background: #f6d9be; font-weight: 850; }
+.quick-alert a { color: #703213; font-weight: 800; }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr .9fr; align-items: center;
+  gap: 2rem; padding: clamp(25px, 5vw, 62px);
+  border-radius: 26px; color: white;
+  background: radial-gradient(ellipse at 86% 22%, #23546c, transparent 61%), var(--ink);
+}
+.hero h1 { max-width: 12ch; margin-bottom: .35em; }
+.hero .lead { color: #deebf0; }
+.hero .actions { margin-top: 1.55rem; }
+.hero .button { background: var(--orange); border-color: var(--orange); color: #362315; }
+.hero .button:hover { background: #ffd1aa; border-color: #ffd1aa; }
+.hero .secondary { background: #1c3b52; border-color: #779aaa; color: white; }
+.hero .secondary:hover { background: #28546b; border-color: #a7c1ca; }
+.hero .button:focus-visible { outline-color: #ffd1aa; }
+.hero .arrow, .choice .arrow { transition: transform 160ms ease; }
+.hero .button:hover .arrow, .choice:hover .arrow { transform: translateX(4px); }
+.route-map {
+  position: relative; isolation: isolate; min-height: 260px; display: grid; place-items: center;
+}
+.rings {
+  position: absolute; z-index: -1; width: min(112%, 390px); aspect-ratio: 1; border-radius: 50%;
+  background: repeating-radial-gradient(circle, #b6e4e021 0 1px, transparent 2px 33px);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 30%, transparent 72%);
+}
+.route-map ol {
+  position: relative; width: min(100%, 270px); list-style: none;
+  margin: 0; padding: 0; display: grid; gap: .7rem;
+}
+.route-map ol::before {
+  content: ""; position: absolute; width: 2px; left: 1.6rem; top: 1.6rem; bottom: 1.6rem;
+  background: repeating-linear-gradient(to bottom, #ffbe8bcc 0 4px, transparent 4px 9px);
+  transform-origin: top; animation: trace-vertical .72s .22s ease-out both;
+}
+.route-map li {
+  position: relative; display: flex; align-items: center; gap: .7rem;
+  border: 1px solid #6b92a7; border-radius: 13px; padding: .58rem .8rem;
+  color: #f7fbfc; background: #1b4158; font-weight: 680;
+  animation: enter 430ms ease-out both;
+}
+.route-map li:nth-child(1) { animation-delay: 140ms; }
+.route-map li:nth-child(2) { animation-delay: 235ms; }
+.route-map li:nth-child(3) { animation-delay: 330ms; background: #24544f; border-color: #78a495; }
+.map-dot {
+  display: grid; place-items: center; flex: 0 0 1.6rem; height: 1.6rem;
+  border-radius: 50%; color: #122b43; background: #cfe6eb;
+  font-size: .82rem; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.route-map li:first-child .map-dot { background: var(--orange); }
+.route-map li:last-child .map-dot { background: #c8e4d7; }
+.help-line { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1rem; color: var(--muted); }
+.help-line a { font-weight: 680; }
+.flow, .guide { width: min(100%, 740px); margin-inline: auto; }
+.flow, .guide, .scenario-page, .hero { animation: enter 260ms ease-out both; }
+.flow h1, .guide h1, .scenario-page h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin-bottom: .35em; }
+.flow-navigation { border-top: 1px solid var(--line); padding-top: .95rem; margin-top: 1.5rem; }
+.progress { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .48rem; font-size: .87rem; color: var(--muted); font-weight: 680; }
+.track { height: 7px; background: #dce5e8; margin-bottom: 1.5rem; border-radius: 10px; overflow: hidden; }
+.track > div { width: var(--progress); height: 100%; background: #ca632f; border-radius: inherit; transform-origin: left; animation: trace 350ms ease-out both; }
+.choices { display: grid; gap: .65rem; margin-top: 1.2rem; }
+.choice {
+  display: flex; justify-content: space-between; width: 100%; text-align: left;
+  padding: .85rem 1rem; border-radius: 12px; border-color: var(--line); background: white; color: var(--ink);
+}
+.choice:hover { background: #ecf4f5; border-color: var(--blue); }
+.choice .arrow { color: var(--blue); }
+.panel, .route, .scenario-card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: #fff; padding: clamp(15px, 3vw, 23px);
+}
+.route { border-left: 4px solid var(--green); margin: .8rem 0; }
+.route h2 { font-size: 1.2rem; margin-bottom: .4rem; }
+.route a, .panel a, .scenario-card a { font-weight: 675; }
+.notice { border: 1px solid #a9c8bc; background: #e7f2ed; padding: .85rem 1rem; border-radius: 12px; margin: 1.2rem 0; }
+.finish {
+  display: flex; align-items: center; gap: .8rem; margin: 0 0 .8rem;
+  color: var(--green);
+}
+.finish-icon {
+  width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--mint); font-size: 1.35rem; font-weight: 750;
+  animation: check-in 320ms 100ms cubic-bezier(.2,.8,.2,1.4) both;
+}
+form.panel { margin-top: 1.1rem; }
+label { display: block; font-weight: 670; margin: .9rem 0 .32rem; }
+label:first-child { margin-top: 0; }
+input, select, textarea {
+  display: block; width: 100%; min-height: 46px; padding: .55rem .7rem;
+  color: var(--ink); background: #fff; border: 1px solid #8aa2af; border-radius: 8px;
+}
+textarea { min-height: 85px; resize: vertical; }
+.field-group, .guide-grid, .scenario-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.checkbox { display: flex; align-items: center; gap: .65rem; font-weight: 500; min-height: 44px; }
+.checkbox input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--green); }
+.guide-grid { margin-top: 1rem; }
+.guide-grid p { margin-bottom: .55rem; }
+.guide-grid p:last-child { margin-bottom: 0; }
+.scenario-page { max-width: 850px; margin-inline: auto; }
+.scenario-grid { margin-top: 1.25rem; }
+.scenario-card { display: flex; flex-direction: column; align-items: flex-start; }
+.scenario-card h2 { font-size: 1.25rem; }
+.scenario-card p { color: var(--muted); }
+.scenario-card a { margin-top: auto; padding-block: .5rem; }
+details { margin-top: 1rem; }
+summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-weight: 700; }
+summary:hover { color: var(--blue); }
+details ul { margin: .55rem 0; padding-left: 1.3rem; }
+details li { margin-bottom: .35rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes trace { from { transform: scaleX(.1); opacity: .3; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes trace-vertical { from { transform: scaleY(.1); opacity: .3; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes check-in { from { transform: scale(.65); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .hero { grid-template-columns: 1fr; gap: 1rem; }
+  .route-map { min-height: auto; padding-block: .4rem; }
+  .route-map ol { width: min(100%, 420px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+  .route-map ol::before { width: auto; height: 2px; left: 1rem; right: 1rem; top: 1.4rem; bottom: auto; background: repeating-linear-gradient(to right, #ffbe8bcc 0 4px, transparent 4px 9px); animation-name: trace; }
+  .route-map li { flex-direction: column; align-items: flex-start; gap: .4rem; padding: .5rem; font-size: .82rem; line-height: 1.25; }
+  .rings { width: 100%; }
+}
+@media (max-width: 500px) {
+  .header-inner { column-gap: 10px; padding-block: 9px 0; }
+  nav a:first-child { padding-left: 0; }
+  .hero { border-radius: 18px; padding: 23px 19px; }
+  .hero .actions > a { width: 100%; }
+  .field-group, .guide-grid, .scenario-grid { grid-template-columns: 1fr; }
+  .quick-alert { align-items: flex-start; }
+  .guide-grid .panel { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  header, footer, .demo, .noprint, .skip { display: none; }
+  body { background: white; font-size: 10.5pt; }
+  main.wrap { width: 100%; padding: 0; }
+  .guide { width: 100%; animation: none; }
+  .guide h1 { font-size: 24pt; }
+  .guide-grid { grid-template-columns: 1fr 1fr; }
+  .panel, .quick-alert, .notice { break-inside: avoid; box-shadow: none; background: white; }
+  a { color: black; }
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="demo"><div class="wrap"><strong>Classroom prototype</strong> Use fictional details only.</div></div>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">↗</span> Campus Reporting</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#guide">Guide</a>
+      <a href="#testing">Scenarios</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1"></main>
+<footer class="wrap">
+  <p>A BTW 261 student project by Guoqin Ma, Jingxi Liu, and Ellen Zhang.</p>
+  <p>Official instructions take precedence. Reporting outcomes depend on university review.</p>
+</footer>
+<script>
+const urls = {
+  property: 'https://www.busfin.uillinois.edu/bfpp/section-6-insurance/report-claim-for-property-damage',
+  injury: 'https://www.busfin.uillinois.edu/bfpp/section-6-insurance/report-claim-for-personal-injury',
+  employee: 'https://www.treasury.uillinois.edu/risk_management/workers_compensation/reporting_procedures_responsibilities',
+  contact: 'https://www.treasury.uillinois.edu/risk_management/whotoask_risk'
+};
+
+function injuryRoute(work) {
+  if (work === 'yes') {
+    return {
+      title: 'Work-related employee injury',
+      text: 'Notify your supervisor immediately. Complete and sign the First Report of Injury/Illness within 24 hours and email it to WorkComp@uillinois.edu. Seek medical care as needed.',
+      url: urls.employee,
+      label: 'Employee reporting instructions'
+    };
+  }
+  if (work === 'no') {
+    return {
+      title: 'Public or non-work injury',
+      text: 'Review Section 6.3.2 and confirm your reporting steps with Claims Management.',
+      url: urls.injury,
+      label: 'Personal injury instructions'
+    };
+  }
+  return {
+    title: 'Confirm the injury route',
+    text: 'Ask Claims Management. If the injury may be work-related, notify your supervisor promptly.',
+    url: urls.contact,
+    label: 'Official contact directory'
+  };
+}
+
+function propertyRoute({ vehicle, owner, cause }) {
+  if (vehicle === 'yes') {
+    return {
+      title: 'Vehicle damage',
+      text: 'Check the Auto Insurance and Property Claims contacts. Ask your unit or supervisor about vehicle reporting steps.',
+      url: urls.contact,
+      label: 'Auto and property contacts'
+    };
+  }
+
+  let title = 'Confirm the property route';
+  let text = 'Check Section 6.3.1 and ask the relevant office which steps apply.';
+  if (owner === 'university' && cause === 'natural') {
+    title = 'University property damaged by a natural peril';
+    text = 'Contact Risk Management and confirm your unit’s reporting steps.';
+  } else if (owner === 'university' && cause === 'other') {
+    title = 'University property damaged by another party';
+    text = 'If another party’s negligence caused the damage, ask Claims Management for help.';
+  } else if (owner === 'other') {
+    title = 'Damage to someone else’s property';
+    text = 'If university faculty, staff, or students caused the damage, the owner should report it to Claims Management. Confirm which UIUC form to use.';
+  }
+  return { title, text, url: urls.property, label: 'Property damage instructions' };
+}
+
+function routes(answers) {
+  const result = [];
+  if (['injury', 'both'].includes(answers.type)) result.push(injuryRoute(answers.work));
+  if (['property', 'both'].includes(answers.type)) result.push(propertyRoute(answers));
+  if (result.length) return result;
+  return [{
+    title: 'Ask for reporting help',
+    text: 'Use the university directory to find the right office and reporting steps.',
+    url: urls.contact,
+    label: 'Official contact directory'
+  }];
+}
+
+const main = document.querySelector('main');
+let answers = {};
+let step = 'safety';
+let started = 0;
+let elapsed = null;
+let details = {};
+
+const external = (url, text) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only"> (opens in a new tab)</span></a>`;
+
+function show(html) {
+  main.innerHTML = html;
+  main.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function safety() {
+  return `<div class="quick-alert">
+    <span class="alert-icon" aria-hidden="true">!</span>
+    <span><strong>Real emergency?</strong> Call <a href="tel:911">911</a> first.</span>
+  </div>`;
+}
+
+function home() {
+  show(`${safety()}
+  <section class="hero" aria-labelledby="home-title">
+    <div>
+      <h1 id="home-title">Campus incident?</h1>
+      <p class="lead">Find your next reporting step at Illinois.</p>
+      <div class="actions">
+        <a class="button" href="#practice">Start practice check-in <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button secondary" href="#guide">Read the guide</a>
+      </div>
+    </div>
+    <div class="route-map">
+      <div class="rings" aria-hidden="true"></div>
+      <ol aria-label="Reporting steps">
+        <li><span class="map-dot" aria-hidden="true">1</span> Check safety</li>
+        <li><span class="map-dot" aria-hidden="true">2</span> Find your route</li>
+        <li><span class="map-dot" aria-hidden="true">3</span> See what’s next</li>
+      </ol>
+    </div>
+  </section>
+  <div class="help-line">
+    <span>Practice only. Nothing is sent.</span>
+    ${external(urls.contact, 'Find a university contact')}
+  </div>`);
+}
+
+function guide() {
+  show(`<article class="guide">
+    <h1>Reporting guide</h1>
+    <p class="lead">Find the right office or form.</p>
+    ${safety()}
+    <div class="guide-grid">
+      <section class="panel">
+        <h2>Employee injured at work</h2>
+        <p>Tell your supervisor immediately. Complete and sign the First Report of Injury/Illness within 24 hours and email it to WorkComp@uillinois.edu. Seek medical care as needed.</p>
+        <p>${external(urls.employee, 'Employee reporting instructions')}</p>
+      </section>
+      <section class="panel">
+        <h2>Other injuries</h2>
+        <p>For a visitor injury or if work status is unclear, ask Claims Management which steps apply.</p>
+        <p>${external(urls.injury, 'Personal injury instructions (6.3.2)')}</p>
+      </section>
+      <section class="panel">
+        <h2>Property or vehicle damage</h2>
+        <p>Check who owns the property and what caused the damage. For vehicles, ask your unit and check the auto contacts.</p>
+        <p>${external(urls.property, 'Property damage instructions (6.3.1)')}</p>
+        <p>${external(urls.contact, 'Auto and property contacts')}</p>
+      </section>
+      <section class="panel">
+        <h2>Prepare the facts</h2>
+        <p>Note when, where, and what happened. Confirm the UIUC form with the relevant office.</p>
+        <p>${external(urls.contact, 'University contact directory')}</p>
+      </section>
+    </div>
+    <p class="notice">For a real incident, follow the official instructions and any required notifications.</p>
+    <div class="actions noprint">
+      <button type="button" data-action="print-guide">Print or save as PDF</button>
+      <a class="button secondary" href="#practice">Start practice check-in</a>
+    </div>
+  </article>`);
+}
+
+const scenarios = [
+  ['Vehicle scrape', 'You scrape a university vehicle at work. Nobody is hurt. Find the reporting contact.'],
+  ['Work injury', 'A student worker hurts their wrist during a shift. Find the reporting steps.'],
+  ['Visitor injury', 'A visitor trips on campus. Help has arrived. Find the injury instructions.'],
+  ['Injury and damage', 'A leak damages campus equipment and a university employee is hurt at work. After help arrives, find both routes.']
+];
+
+function testing() {
+  show(`<section class="scenario-page">
+    <h1>Try a scenario</h1>
+    <p class="lead">Pick a fictional incident and find the next step.</p>
+    <div class="scenario-grid">
+      ${scenarios.map(([title, text]) => `<article class="scenario-card">
+        <h2>${title}</h2>
+        <p>${text}</p>
+        <a href="#practice" aria-label="Start practice for ${title.toLowerCase()}">Start practice <span aria-hidden="true">→</span></a>
+      </article>`).join('')}
+    </div>
+    <details class="panel">
+      <summary>Facilitator notes</summary>
+      <p>Alternate which participants use the guide or walkthrough first. Record completion time, errors, and comfort separately. The built-in timer is for practice.</p>
+      <ul>
+        <li>Which office or instructions would you use?</li>
+        <li>What do you still need to do, and when?</li>
+        <li>Was an official report filed?</li>
+        <li>How comfortable were you on a scale of 1 to 5? Why?</li>
+      </ul>
+      <p class="small">Targets: ≥80% correct route and next action, ≤60 seconds median check-in.</p>
+    </details>
+  </section>`);
+}
+
+function frame(title, subtitle, content, number) {
+  const back = step === 'safety' ? '' : '<button type="button" class="quiet" data-action="back">Back</button>';
+  const reset = step === 'safety' ? '' : '<button type="button" class="quiet" data-action="reset">Start over</button>';
+  return `<section class="flow">
+    <div class="progress"><span>Practice check-in</span><span>Step ${number} of 5</span></div>
+    <div class="track" aria-hidden="true"><div style="--progress:${number * 20}%"></div></div>
+    <h1>${title}</h1>
+    ${subtitle ? `<p class="lead">${subtitle}</p>` : ''}
+    ${content}
+    <div class="actions flow-navigation">
+      ${back}${reset}<a class="button quiet" href="#guide">Open guide</a>
+    </div>
+  </section>`;
+}
+
+function choice(value, text) {
+  return `<button type="button" class="choice" data-choice="${value}">${text}<span class="arrow" aria-hidden="true">→</span></button>`;
+}
+
+function choices(...options) {
+  return `<div class="choices">${options.map(([value, text]) => choice(value, text)).join('')}</div>`;
+}
+
+function select(name, label, options) {
+  return `<label for="${name}">${label}</label>
+    <select id="${name}" name="${name}" required>
+      <option value="">Choose an answer</option>
+      ${options.map(([value, text]) => `<option value="${value}"${answers[name] === value ? ' selected' : ''}>${text}</option>`).join('')}
+    </select>`;
+}
+
+function contextForm() {
+  const injury = ['injury', 'both'].includes(answers.type);
+  const property = ['property', 'both'].includes(answers.type);
+  return `<form class="panel" id="context">
+    ${injury ? select('work', 'Was the injured person working for the university at the time?', [
+      ['yes', 'Yes, including student employees'], ['no', 'No'], ['unsure', 'Unsure']
+    ]) : ''}
+    ${property ? select('vehicle', 'Was a vehicle involved?', [
+      ['yes', 'Yes'], ['no', 'No'], ['unsure', 'Unsure']
+    ]) + select('owner', 'Whose property was damaged?', [
+      ['university', 'University property'], ['other', 'Someone else’s property'], ['unsure', 'Unsure']
+    ]) + select('cause', 'What caused the damage?', [
+      ['natural', 'A natural peril, such as fire, wind, or flood'],
+      ['other', 'Another party may have caused it'],
+      ['unknown', 'Other or unsure']
+    ]) : ''}
+    <div class="actions"><button type="submit">Find my next step</button></div>
+  </form>`;
+}
+
+function routeCards() {
+  return routes(answers).map(({ title, text, url, label }) => `<section class="route">
+    <h2>${title}</h2>
+    <p>${text}</p>
+    ${external(url, label)}
+  </section>`).join('');
+}
+
+function practiceForm() {
+  return `<form class="panel" id="details" autocomplete="off">
+    <div class="field-group">
+      <div>
+        <label for="when">When?</label>
+        <input id="when" name="when" maxlength="80" placeholder="e.g., today at 10 a.m." required>
+      </div>
+      <div>
+        <label for="where">Where?</label>
+        <input id="where" name="where" maxlength="120" placeholder="e.g., sample campus lot" required>
+      </div>
+    </div>
+    <label for="what">What happened?</label>
+    <textarea id="what" name="what" maxlength="400" placeholder="Use fictional details only." required></textarea>
+    <label class="checkbox"><input name="photo" type="checkbox"> Add a simulated photo (optional)</label>
+    <div class="actions">
+      <button type="button" class="secondary" data-action="sample">Fill fictional sample</button>
+      <button type="submit">Complete practice check-in</button>
+    </div>
+    <p class="small">Entries stay in this tab. Leaving or starting over clears them.</p>
+  </form>`;
+}
+
+function flow() {
+  switch (step) {
+    case 'safety':
+      show(frame('Danger or urgent medical need?', 'Think about your fictional incident.', choices(
+        ['no', 'No, continue'], ['yes', 'Yes or unsure']
+      ), 1));
+      break;
+    case 'emergency':
+      show(frame('Get help first.', '', `${safety()}
+        <p>Continue once your fictional scenario says urgent needs have been addressed.</p>
+        <button type="button" data-action="safe">Urgent needs addressed</button>`, 1));
+      break;
+    case 'type':
+      show(frame('What happened?', '', choices(
+        ['injury', 'Injury or illness'], ['property', 'Property or vehicle damage'],
+        ['both', 'Both injury and property damage'], ['unsure', 'I’m not sure']
+      ), 2));
+      break;
+    case 'context':
+      show(frame('A few details', 'Choose “Unsure” if you don’t know.', contextForm(), 3));
+      break;
+    case 'details':
+      show(frame('Your next step', 'View the official instructions or try the optional practice check-in below.',
+        routeCards() + practiceForm(), 4));
+      break;
+    case 'done':
+      show(frame('<span class="finish"><span class="finish-icon" aria-hidden="true">✓</span> Practice complete</span>', '',
+        `<p class="notice"><strong>No official report was filed.</strong> Nobody was notified.</p>
+        <h2>What to do next</h2>
+        ${routeCards()}
+        <p class="small">Practice time: ${elapsed} seconds.</p>
+        <button type="button" class="secondary" data-action="download">Download practice summary</button>`, 5));
+      break;
+  }
+}
+
+
+function restart() {
+  answers = {};
+  details = {};
+  step = 'safety';
+  started = performance.now();
+  elapsed = null;
+  flow();
+}
+
+function downloadSummary() {
+  const fields = Object.entries(details).map(([key, value]) => `${key}: ${value}`).join('\n');
+  const nextSteps = routes(answers).map(({ title, text, url }) => `${title}\n${text}\n${url}`).join('\n\n');
+  const summary = `FICTIONAL PRACTICE SUMMARY\nNothing was sent to the university.\n\n${fields}\n\nNext steps\n${nextSteps}`;
+  const url = URL.createObjectURL(new Blob([summary], { type: 'text/plain' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'fictional-practice-summary.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+main.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+
+  const { choice: value, action } = button.dataset;
+  if (value && step === 'safety') {
+    step = value === 'no' ? 'type' : 'emergency';
+    flow();
+    return;
+  }
+  if (value && step === 'type') {
+    answers = { type: value };
+    details = {};
+    step = value === 'unsure' ? 'details' : 'context';
+    flow();
+    return;
+  }
+
+  switch (action) {
+    case 'print-guide':
+      window.print();
+      break;
+    case 'reset':
+      restart();
+      break;
+    case 'safe':
+      step = 'type';
+      flow();
+      break;
+    case 'back':
+      step = {
+        emergency: 'safety',
+        type: 'safety',
+        context: 'type',
+        details: answers.type === 'unsure' ? 'type' : 'context',
+        done: 'details'
+      }[step] || 'safety';
+      flow();
+      if (step === 'details') {
+        const fields = main.querySelector('#details').elements;
+        for (const name of ['when', 'where', 'what']) fields[name].value = details[name] || '';
+        fields.photo.checked = Boolean(details.photo);
+      }
+      break;
+    case 'sample': {
+      const fields = button.form.elements;
+      fields.when.value = 'Today at 10 a.m. (fictional)';
+      fields.where.value = 'Sample campus location';
+      fields.what.value = 'A minor incident happened during a fictional shift.';
+      break;
+    }
+    case 'download':
+      downloadSummary();
+      break;
+  }
+});
+
+main.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.target;
+  if (form.id === 'context') {
+    answers = { ...answers, ...Object.fromEntries(new FormData(form)) };
+    step = 'details';
+  } else if (form.id === 'details') {
+    details = Object.fromEntries(new FormData(form));
+    elapsed = Math.round((performance.now() - started) / 1000);
+    step = 'done';
+  } else {
+    return;
+  }
+  flow();
+});
+
+function route() {
+  const page = location.hash || '#home';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+
+  if (page === '#practice') {
+    restart();
+  } else {
+    answers = {};
+    details = {};
+    if (page === '#guide') guide();
+    else if (page === '#testing') testing();
+    else home();
+  }
+}
+
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView();
+});
+window.addEventListener('hashchange', route);
+route();
 </script>
-</body></html>
+</body>
+</html>
